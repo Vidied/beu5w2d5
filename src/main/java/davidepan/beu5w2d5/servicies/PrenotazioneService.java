@@ -31,7 +31,7 @@ public class PrenotazioneService {
     boolean giaPrenotato = prenotazioneRepository.existsByDipendenteAndViaggioData(dipendente, viaggio.getData());
     //Nel caso torni true mandiamo un messaggio di errore
     if(giaPrenotato) {
-      throw new BadRequestException("Il dipendente " + dipendente.getNome() + "ha già una prenotazione per la data: " + viaggio.getData());
+      throw new BadRequestException("Il dipendente " + dipendente.getNome() + " ha già una prenotazione per la data: " + viaggio.getData());
     }
 
     Prenotazione nuovaPreno = new Prenotazione(dipendente, viaggio, body.note(), body.preferenzeDefault());
