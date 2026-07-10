@@ -1,0 +1,9 @@
+package davidepan.beu5w2d5.repositories;
+
+import davidepan.beu5w2d5.entities.Dipendente;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DipendenteRepository extends JpaRepository<Dipendente, Long> {
+}

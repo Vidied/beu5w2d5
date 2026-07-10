@@ -7,7 +7,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "prenotazioni")
+@Table(name = "prenotazioni", uniqueConstraints = {
+    @UniqueConstraint(
+        name = "uk_dipendente_data",
+        columnNames = {"dipendente_id", "data_viaggio"}
+    )
+})
 @Getter
 @Setter
 @NoArgsConstructor
