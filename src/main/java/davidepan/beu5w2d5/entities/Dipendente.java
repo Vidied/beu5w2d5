@@ -16,7 +16,7 @@ public class Dipendente {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column(nullable = false)
+  @Column(nullable = false, unique = true)
   private String username;
 
   @Column(nullable = false)
@@ -27,12 +27,12 @@ public class Dipendente {
 
   @Column(nullable = false, unique = true)
   private String email;
-  
+
 //Per le immagini del profilo se mai riuscirò a implementarlo in tempo
 //  private String imgProfiloUrl;
 
 
-  public Dipendente(String username, String email, String cognome, String nome) {
+  public Dipendente(String username, String nome, String cognome, String email) {
     this.username = username;
     this.email = email;
     this.cognome = cognome;
