@@ -38,4 +38,29 @@ public class DipendenteService {
   public Dipendente findById(Long id) {
     return dipendenteRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Dipendende con id: " + id + " non trovato!"));
   }
+
+  public Dipendente findByIdAndUpdate(Long id, DipendenteDTO body){
+    Dipendente trovato = this.findById(id);
+
+    //Controllo per eventuali duplicazioni di email o username come sopra
+    if (!trovato.getEmail().equals(body.email()) && dipendenteRepository.existsByEmail(body.email())) {
+      throw new BadRequestException("Email gia assegnata! " + body.email());
+    }
+    if (!trovato.getUsername().equals(body.username()) && dipendenteRepository.existsByUsername(body.username())) {
+      throw new BadRequestException("Username già assegnato! " + body.username());
+    }
+
+    //Setto i nuovi valori
+    trovato.setUsername(body.username());
+    trovato.setNome(body.nome());
+    trovato.setCognome(body.cognome());
+    trovato.setEmail(body.email());
+
+    return dipendenteRepository.save(trovato);
+  }
+
+  public void findByIdAndDelete(Long id){
+    Dipendente trovato = this.findById(id);
+    dipendenteRepository.delete(trovato);
+  }
 }

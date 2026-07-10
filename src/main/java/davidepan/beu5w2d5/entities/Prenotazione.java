@@ -39,7 +39,7 @@ public class Prenotazione {
   @JoinColumn(name = "viaggio_id", nullable = false)
   private Viaggio viaggio;
 
-  public Prenotazione(String note, PreferenzeDefault preferenzeDefault, Dipendente dipendente, Viaggio viaggio) {
+  public Prenotazione(Dipendente dipendente, Viaggio viaggio, String note, PreferenzeDefault preferenzeDefault) {
     this.note = note;
     this.preferenzeDefault = preferenzeDefault;
     this.dipendente = dipendente;

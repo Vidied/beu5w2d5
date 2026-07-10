@@ -36,4 +36,19 @@ public class ViaggioService {
 
     return viaggioRepository.save(viaggio);
   }
+
+  public Viaggio findByIdAndUpdate(Long id, ViaggioDTO body) {
+    Viaggio trovato = this.findById(id);
+
+    trovato.setDestinazione(body.destinazione());
+    trovato.setData(body.data());
+    trovato.setStatoViaggio(body.statoViaggio());
+
+    return  viaggioRepository.save(trovato);
+  }
+
+  public void findByIdAndDelete(Long id) {
+    Viaggio trovato = this.findById(id);
+    viaggioRepository.delete(trovato);
+  }
 }
