@@ -1,0 +1,5 @@
+package davidepan.beu5w2d5.enums;
+
+public enum PreferenzeDefault {
+  HOTEL, AIRBNB, OSTELLO, VOLO, TRENO, TRENO_HOTEL, TRENO_AIRBNB, TRENO_OSTELLO, VOLO_HOTEL, VOLO_AIRBNB, VOLO_OSTELLO
+}
