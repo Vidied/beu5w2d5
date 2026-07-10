@@ -22,6 +22,9 @@ public class Prenotazione {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  //note e preferenzeDefault sono opzionali quindi nullable siccome non tutti i dipendenti hanno bisogno
+  //preferenze particolari, le note sono un text per poter indicare qualche preferenza speciale mentre le default sono un enum con
+  //delle preferenze standard, ovviamente anche quest'ultime sono nullable in quanto non obbligatori.
   @Column(columnDefinition = "TEXT")
   private String note;
 
