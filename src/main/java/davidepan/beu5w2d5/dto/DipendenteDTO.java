@@ -19,7 +19,11 @@ public record DipendenteDTO(
 
     @NotBlank(message = "Email obbligatoria!")
     @Email(message = "Inserisci una email valida!")
-    String email
+    String email,
+
+    @NotBlank(message = "La password è obbligatoria!")
+    @Size(min = 4, message = "La password deve avere almeno 4 caratteri")
+    String password
 ) {}
 
 

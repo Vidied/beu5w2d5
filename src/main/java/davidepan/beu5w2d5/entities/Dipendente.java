@@ -28,6 +28,9 @@ public class Dipendente {
   @Column(nullable = false, unique = true)
   private String email;
 
+  @Column(nullable = false)
+  private String password;
+
 //Per le immagini del profilo se mai riuscirò a implementarlo in tempo
 //  private String imgProfiloUrl;
 

@@ -38,4 +38,9 @@ public class DipendenteController {
   public void findByIdAndDelete(@PathVariable Long id) {
     dipendenteService.findByIdAndDelete(id);
   }
+
+  @GetMapping
+  public List<Dipendente> getAll() {
+    return dipendenteService.findAll();
+  }
 }
