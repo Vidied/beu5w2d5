@@ -26,7 +26,7 @@ public class JWTTools {
     public String createToken(Dipendente dipendente) {
         return Jwts.builder()
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24 * 1000)) //non si sa mai mi tocca ritoccare il codice, almeno ho un token sempre valido lol
                 .subject(String.valueOf(dipendente.getId()))
                 .signWith(getSigningKey())
                 .compact();

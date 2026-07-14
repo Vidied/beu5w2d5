@@ -1,5 +1,7 @@
 package davidepan.beu5w2d5.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import davidepan.beu5w2d5.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,7 +31,11 @@ public class Dipendente {
   private String email;
 
   @Column(nullable = false)
+  @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
   private String password;
+
+  @Enumerated(EnumType.STRING)
+  private Role role = Role.USER;
 
 //Per le immagini del profilo se mai riuscirò a implementarlo in tempo
 //  private String imgProfiloUrl;

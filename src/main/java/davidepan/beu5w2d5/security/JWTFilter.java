@@ -17,6 +17,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+import static org.aspectj.weaver.tools.cache.SimpleCacheFactory.path;
+
 @Component
 public class JWTFilter extends OncePerRequestFilter {
 
@@ -48,8 +50,7 @@ public class JWTFilter extends OncePerRequestFilter {
 
             Authentication authentication = new UsernamePasswordAuthenticationToken(
                     dipendente,
-                    null,
-                    java.util.List.of()
+                    null
             );
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -64,6 +65,7 @@ public class JWTFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        return new AntPathMatcher().match("/auth/**", request.getServletPath());
+        return new AntPathMatcher().match("/auth/**", request.getServletPath())||
+                new AntPathMatcher().match("/dipendenti", path);
     }
 }
