@@ -50,7 +50,8 @@ public class JWTFilter extends OncePerRequestFilter {
 
             Authentication authentication = new UsernamePasswordAuthenticationToken(
                     dipendente,
-                    null
+                    null,
+                    dipendente.getAuthorities()
             );
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -65,7 +66,6 @@ public class JWTFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        return new AntPathMatcher().match("/auth/**", request.getServletPath())||
-                new AntPathMatcher().match("/dipendenti", path);
+        return new AntPathMatcher().match("/auth/**", request.getServletPath());
     }
 }

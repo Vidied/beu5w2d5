@@ -6,6 +6,10 @@ import davidepan.beu5w2d5.exceptions.BadRequestException;
 import davidepan.beu5w2d5.exceptions.ResourceNotFoundException;
 import davidepan.beu5w2d5.repositories.DipendenteRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -34,6 +38,11 @@ public class DipendenteService {
 
   public List<Dipendente> findAll() {
     return dipendenteRepository.findAll();
+  }
+
+  public Page<Dipendente> findAll(int page, int size, String sortBy) {
+    Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+    return dipendenteRepository.findAll(pageable);
   }
 
   public Dipendente findById(Long id) {
